@@ -7,6 +7,7 @@ const { initializeDatabase } = require('./src/database/database');
 const authRoutes = require('./src/routes/auth')
 const postsRoutes = require('./src/routes/posts');
 const searchRoutes = require('./src/routes/search')
+const usersRoutes = require('./src/routes/users')
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -29,6 +30,7 @@ app.use(session({
 app.use('/api/auth', authRoutes);
 app.use('/api/posts', postsRoutes);
 app.use('/search', searchRoutes);
+app.use('/api/users', usersRoutes);
 
 app.use(express.static(path.join(__dirname, 'public')));
 
