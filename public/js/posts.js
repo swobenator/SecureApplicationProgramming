@@ -43,11 +43,13 @@ async function loadPosts(searchTerm = ''){
 
             const title = document.createElement('h5');
             title.className = 'card-title';
-            title.textContent = post.title;
+            //Vulnerability: user input is now interperted as HTML
+            title.innerHTML = post.title;
 
             const content = document.createElement('p');
             content.className = 'card-text';
-            content.textContent = post.content;
+            //Vuln: the content of a submitted post is now also interpterted as HTML
+            content.innerHTML = post.content;
 
             const author = document.createElement('small');
             author.className = 'text-muted';
