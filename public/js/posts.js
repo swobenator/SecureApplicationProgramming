@@ -105,11 +105,11 @@ async function loadPosts(searchTerm = ''){
     }
 }
 
-//handle search submissions
-searchForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    loadPosts(searchInput.value.trim());
-});
+// //handle search submissions
+// searchForm.addEventListener('submit', (event) => {
+//     event.preventDefault();
+//     loadPosts(searchInput.value.trim());
+// });
 
 
 loadPosts();

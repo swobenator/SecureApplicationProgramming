@@ -31,8 +31,8 @@
 
         <div class="row justify-content-center mb-4">
             <div class="col-md-8">
-                <form id="searchForm" class="d-flex gap-2">
-                    <input type="text" id="searchInput" class="form-control" placeholder="Search blog posts...">
+                <form id="searchForm" action="/search" method="GET" class="d-flex gap-2">
+                    <input type="text" id="searchInput" name="q" class="form-control" placeholder="Search blog posts...">
 
                     <button type="submit" class="btn btn-dark">Search</button>
                 </form>
