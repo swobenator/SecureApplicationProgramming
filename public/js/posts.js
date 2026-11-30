@@ -43,10 +43,13 @@ async function loadPosts(searchTerm = ''){
 
             const title = document.createElement('h5');
             title.className = 'card-title';
-            title.textContent = post.title;
 
             const content = document.createElement('p');
             content.className = 'card-text';
+
+            //display user submitted content as text rather than HTML to prevent 
+            //stored XSS
+            title.textContent = post.title;
             content.textContent = post.content;
 
             const author = document.createElement('small');
