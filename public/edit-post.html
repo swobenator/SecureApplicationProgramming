@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post-SecureBlog</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">SecureBlog</a>
+            <a href="/" class="btn btn-outline-light btn-sm">Home</a>
+        </div>
+    </nav>
+    <main class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <h2 class="mb-4">Edit Blog Post</h2>
+                <form id="editPostForm">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">
+                            Post Title
+                        </label>
+
+                        <input type="text" id="title" class="form-control" maxlength="150" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="content" class="form-label">
+                            Post Content
+                        </label>
+                        <textarea id="content" class="form-control" rows="8" maxlength="10000" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save Changes
+                    </button>
+
+                    <a href="/" class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </form>
+
+                <p id="editMessage" class="mt-3" role="status"></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/edit-post.js"></script>
+</body>
+</html>

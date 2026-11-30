@@ -24,6 +24,8 @@ loginForm.addEventListener('submit', async(event)=>{
         if(response.ok){
             loginMessage.style.color = 'green';
             loginForm.reset();
+
+            window.location.href = '/';
         }else{
             loginMessage.style.color = 'red';
         }
