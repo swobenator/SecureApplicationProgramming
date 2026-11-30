@@ -13,14 +13,15 @@ router.get('/', (req, res)=>{
             message: 'Search parameter is too long'
         });
     }
-
+    //Vulnerable SQL query, the user input is directly inserted into the SQL statement
     const sql = ` Select posts.post_id, posts.title, posts.content, posts.created_at, posts.updated_at, 
-    posts.user_id, users.display_name From posts Join users ON posts.user_id = users.user_id Where posts.title like ? OR posts.content
-    Like ? Order By posts.created_at Desc`;
+    posts.user_id, users.display_name From posts 
+    Join users ON posts.user_id = users.user_id 
+    Where posts.title like '%${search}%' OR posts.content
+    Like '%${search}%' Order By posts.created_at Desc`;
 
-    const searchTerm = `%${search}%`;
 
-    db.all(sql, [searchTerm, searchTerm], (error, rows) =>{
+    db.all(sql, (error, rows) =>{
         if(error){
             console.error('Error retrieving posts:', error.message);
 
