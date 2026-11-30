@@ -105,11 +105,17 @@ async function loadPosts(searchTerm = ''){
     }
 }
 
-// //handle search submissions
-// searchForm.addEventListener('submit', (event) => {
-//     event.preventDefault();
-//     loadPosts(searchInput.value.trim());
-// });
+function displayDomMessage(){
+    const fragment = window.location.hash.substring(1);
 
+    if(fragment){
+        const input = decodeURIComponent(fragment);
+        //Intentionaly vulnerable - URL input is inserted directly into the DOM
+        document.getElementById('domMessage').innerHTML = `Search input: ${input}`;
+    }
+}
+
+displayDomMessage();
+window.addEventListener('hashchange', displayDomMessage);
 
 loadPosts();
