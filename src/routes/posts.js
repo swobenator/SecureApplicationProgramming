@@ -13,7 +13,7 @@ router.get('/', (req, res)=>{
             message: 'Search parameter is too long'
         });
     }
-
+    //use parameterised queries to prevent user input from being interperted as SQL code 
     const sql = ` Select posts.post_id, posts.title, posts.content, posts.created_at, posts.updated_at, 
     posts.user_id, users.display_name From posts Join users ON posts.user_id = users.user_id Where posts.title like ? OR posts.content
     Like ? Order By posts.created_at Desc`;
