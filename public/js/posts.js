@@ -112,5 +112,23 @@ searchForm.addEventListener('submit', (event) => {
     loadPosts(searchInput.value.trim());
 });
 
+//Display URL fragment content securely
+function displayDomMessage(){
+    const fragment = window.location.hash.substring(1);
+    const domMessage = document.getElementById('domMessage');
+
+    if(!domMessage) return;
+
+    if(!fragment){
+        domMessage.textContent = '';
+        return;
+    }
+    const input = decodeURIComponent(fragment);
+
+    //Using textContent instead of innerHTML to prevent DOM based XSS
+    domMessage.textContent = `Search input: ${input}`;
+}
+
+displayDomMessage();
 
 loadPosts();
