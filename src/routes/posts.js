@@ -1,6 +1,7 @@
 const express = require('express');
 const {db} = require('../database/database');
 const { requireAuth } = require('../middleware/authMiddleware')
+const { logSecurityEvent } = require('../utils/securityLogger')
 
 const router = express.Router();
 
@@ -95,11 +96,12 @@ router.post('/', requireAuth, (req, res) => {
     db.run(sql, [userId, title, content], function (error) {
         if (error) {
             console.error('Error creating post:', error.message);
-
+            logSecurityEvent(userId, 'POST_CREATE_REJECTED', 'REJECTED');
             return res.status(500).json({
                 message: 'Unable to create blog post.'
             });
         }
+        logSecurityEvent(userId, 'POST_CREATED', 'SUCCESS');
         return res.status(201).json({
             message: 'Blog post created successfully.',
             post_id: this.lastID
@@ -157,6 +159,7 @@ router.put('/:postId', requireAuth, (req, res) => {
             }
 
             if (post.user_id !== userId) {
+                logSecurityEvent(userId, 'POST_UPDATE_DENIED', 'REJECTED');
                 return res.status(403).json({
                     message: 'You can only edit your own blog posts'
                 });
@@ -176,6 +179,7 @@ router.put('/:postId', requireAuth, (req, res) => {
                         message: 'Unable to update blog post.'
                     });
                 }
+                logSecurityEvent(userId, 'POST_UPDATED', 'SUCCESS');
                 return res.json({
                     message: 'Blog post updated successfully.'
                 });
@@ -215,6 +219,7 @@ router.delete('/:postId', requireAuth, (req, res) => {
 
             //only the author or an admin can delete the post
             if (post.user_id !== user.user_id && user.role !== 'admin') {
+                logSecurityEvent(user.user_id, 'POST_DELETE_DENIED', 'REJECTED');
                 return res.status(403).json({
                     message: 'You do not have permission to delete this post'
                 });
@@ -230,7 +235,7 @@ router.delete('/:postId', requireAuth, (req, res) => {
                             message: 'Unable to delete blog post.'
                         });
                     }
-
+                    logSecurityEvent(user.user_id, 'POST_DELETED', 'SUCCESS');
                     return res.json({
                         message: 'Blog post was deleted successfully'
                     });
